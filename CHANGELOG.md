@@ -2,6 +2,101 @@
 
 <!-- version list -->
 
+## v9.9.0 (2026-12-15)
+
+### Bug Fixes
+
+- Add --keepAliveInterval 30000 to prevent MCP session timeouts
+  ([`692921a`](https://github.com/shivasymbl/zen-mcp/commit/692921aa5652c790d9a625951e2edf579758caa8))
+
+- Add watchdog restart loop — prevent Railway from giving up on supergateway crashes
+  ([`7c93d6e`](https://github.com/shivasymbl/zen-mcp/commit/7c93d6e019036dd79a7db3cb7d5f1a64f5ac00cc))
+
+- API-key auth for Railway gateway, pin mcp<2, block /proc reads
+  ([#1](https://github.com/shivasymbl/zen-mcp/pull/1),
+  [`775d375`](https://github.com/shivasymbl/zen-mcp/commit/775d375a76a4773bf4a1c9a72762ccf3603e119b))
+
+- Back to streamableHttp with exec prefix — SSE crashes on reconnect
+  ([`5ecfcff`](https://github.com/shivasymbl/zen-mcp/commit/5ecfcff0c7734f07a48a77787f72a59fbdb19cc4))
+
+- Block /proc and /sys in file path validation ([#1](https://github.com/shivasymbl/zen-mcp/pull/1),
+  [`775d375`](https://github.com/shivasymbl/zen-mcp/commit/775d375a76a4773bf4a1c9a72762ccf3603e119b))
+
+- Enforce API key on Railway gateway and pin mcp<2
+  ([#1](https://github.com/shivasymbl/zen-mcp/pull/1),
+  [`775d375`](https://github.com/shivasymbl/zen-mcp/commit/775d375a76a4773bf4a1c9a72762ccf3603e119b))
+
+- Exec supergateway so Railway's SIGTERM reaches it
+  ([`f742b5f`](https://github.com/shivasymbl/zen-mcp/commit/f742b5fda1baed5db655f5a1a54d545a85d15d0d))
+
+- Pre-install supergateway to remove npm cold-start dependency
+  ([`96a603c`](https://github.com/shivasymbl/zen-mcp/commit/96a603cdb3a97d733cede35dda535313ddfd2c4d))
+
+- Remove broken echo from watchdog CMD — Docker JSON parse error
+  ([`6bc3e6d`](https://github.com/shivasymbl/zen-mcp/commit/6bc3e6d113c74198a3f53d7cf4435eb83da694cb))
+
+- Revert to streamableHttp — SSE crashes on 2nd concurrent connection
+  ([`a97b057`](https://github.com/shivasymbl/zen-mcp/commit/a97b05749e530e600296ca56fdbc27e4e3093c14))
+
+- Switch supergateway to SSE transport to fix process accumulation
+  ([`6dc2296`](https://github.com/shivasymbl/zen-mcp/commit/6dc2296601536cec8fe971cca80cef6ac301ace1))
+
+- Switch to SSE transport — stateless streamableHttp causes EAGAIN / 'No connection established'
+  crashes
+  ([`1c46827`](https://github.com/shivasymbl/zen-mcp/commit/1c468274c26abac9ffc95ff18354d4f227f02993))
+
+- **railway**: Fail closed when SUPERGATEWAY_API_KEY is missing
+  ([#3](https://github.com/shivasymbl/zen-mcp/pull/3),
+  [`e5a3294`](https://github.com/shivasymbl/zen-mcp/commit/e5a3294fb7aec1778f5bb6d570f0c035ee4e5d0e))
+
+- **zen-mcp**: Supergateway --stateful + pinned@3.4.3 — removes watchdog loop, one persistent child
+  per session eliminates per-request cold restarts for slow Python venv startup
+  ([`5cada58`](https://github.com/shivasymbl/zen-mcp/commit/5cada58f4c7a8ad5423d5801c94d1525d25c4e0d))
+
+### Chores
+
+- Railway image to Python 3.13 + Node 24 LTS ([#2](https://github.com/shivasymbl/zen-mcp/pull/2),
+  [`c1a2773`](https://github.com/shivasymbl/zen-mcp/commit/c1a277310ab2bd69d1d2724a92715f54d6fc2019))
+
+- Railway image to Python 3.13-slim and Node 24 LTS
+  ([#2](https://github.com/shivasymbl/zen-mcp/pull/2),
+  [`c1a2773`](https://github.com/shivasymbl/zen-mcp/commit/c1a277310ab2bd69d1d2724a92715f54d6fc2019))
+
+- Sync version to config.py [skip ci]
+  ([`7afc7c1`](https://github.com/shivasymbl/zen-mcp/commit/7afc7c1cc96e23992c8f105f960132c657883bb1))
+
+- **deps**: Python 3.15, node 26, supergateway 4.5.0
+  ([#6](https://github.com/shivasymbl/zen-mcp/pull/6),
+  [`4e8c465`](https://github.com/shivasymbl/zen-mcp/commit/4e8c46549269f7d83cc04cd87cede5b84077c469))
+
+### Code Style
+
+- Apply black 26 formatting ([#6](https://github.com/shivasymbl/zen-mcp/pull/6),
+  [`4e8c465`](https://github.com/shivasymbl/zen-mcp/commit/4e8c46549269f7d83cc04cd87cede5b84077c469))
+
+### Features
+
+- Add Railway HTTP deployment via supergateway wrapping
+  ([`6f45f90`](https://github.com/shivasymbl/zen-mcp/commit/6f45f90e29b38303428eced25390e871041afdcf))
+
+### Testing
+
+- Add reproducer for unauthenticated Railway MCP endpoint
+  ([#1](https://github.com/shivasymbl/zen-mcp/pull/1),
+  [`775d375`](https://github.com/shivasymbl/zen-mcp/commit/775d375a76a4773bf4a1c9a72762ccf3603e119b))
+
+- Harden railway_stop_test.sh (review follow-up to #4)
+  ([`dd1dadb`](https://github.com/shivasymbl/zen-mcp/commit/dd1dadbfb32a7179e071a3697b9af322d137039b))
+
+- Railway image should use Python 3.13 and Node 24 LTS
+  ([#2](https://github.com/shivasymbl/zen-mcp/pull/2),
+  [`c1a2773`](https://github.com/shivasymbl/zen-mcp/commit/c1a277310ab2bd69d1d2724a92715f54d6fc2019))
+
+- Reproduce /proc and /sys reads passing path validation
+  ([#1](https://github.com/shivasymbl/zen-mcp/pull/1),
+  [`775d375`](https://github.com/shivasymbl/zen-mcp/commit/775d375a76a4773bf4a1c9a72762ccf3603e119b))
+
+
 ## v9.8.2 (2025-12-15)
 
 ### Bug Fixes

@@ -33,7 +33,7 @@ EXPOSE 8080
 # Fail closed: unset/blank key exits 1 before listening (supergateway alone treats unset as open).
 # /health stays open for the Railway healthcheck.
 CMD ["sh", "-c", "case ${SUPERGATEWAY_API_KEY:-} in *[![:space:]]*) ;; *) echo 'FATAL: SUPERGATEWAY_API_KEY is unset or blank; refusing to start an unauthenticated gateway.' >&2; exit 1;; esac; \
-  supergateway \
+  exec supergateway \
   --port ${PORT:-8080} \
   --outputTransport streamableHttp \
   --stateful \

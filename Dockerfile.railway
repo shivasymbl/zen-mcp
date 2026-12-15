@@ -1,5 +1,5 @@
 # Stage 1: Python deps
-FROM python:3.13-slim AS builder
+FROM python:3.15-slim AS builder
 RUN apt-get update && apt-get install -y build-essential curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt ./
@@ -8,9 +8,9 @@ RUN python -m venv /opt/venv && \
     /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # Stage 2: Runtime with Node for supergateway
-FROM python:3.13-slim AS runtime
+FROM python:3.15-slim AS runtime
 RUN apt-get update && apt-get install -y ca-certificates curl && \
-    curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && \
+    curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
 
@@ -18,7 +18,7 @@ COPY --from=builder /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 WORKDIR /app
 COPY . .
-RUN npm install -g supergateway@4.2.0 && mkdir -p logs tmp
+RUN npm install -g supergateway@4.5.0 && mkdir -p logs tmp
 RUN groupadd -r mcpuser && useradd -r -g mcpuser mcpuser && chown -R mcpuser:mcpuser /app
 USER mcpuser
 

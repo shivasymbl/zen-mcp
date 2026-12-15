@@ -14,4 +14,4 @@ def test_python_base_is_newest_supported():
 
 
 def test_node_is_active_lts():
-    assert "deb.nodesource.com/setup_24.x" in DOCKERFILE
+    assert "deb.nodesource.com/setup_26.x" in DOCKERFILE

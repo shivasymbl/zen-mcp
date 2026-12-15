@@ -1,7 +1,7 @@
 # ===========================================
 # STAGE 1: Build dependencies
 # ===========================================
-FROM python:3.11-slim AS builder
+FROM python:3.15-slim AS builder
 
 # Install system dependencies for building
 RUN apt-get update && apt-get install -y \
@@ -26,7 +26,7 @@ RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
 # ===========================================
 # STAGE 2: Runtime image
 # ===========================================
-FROM python:3.11-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 # Add metadata labels for traceability
 LABEL maintainer="PAL MCP Server Team"
